@@ -10,11 +10,13 @@ public class CpuSimulator {
     public boolean halted = false;
     public int fullInstr = 0;
 
+    // THis is main okay?
     public CpuSimulator(String program) {
         memory = new Memory(program);
         comp = new CpuComponents();
     }
 
+    // Fetch
     public void fetch(int simClock) {
         Object[] marUpdate = CpuComponents.dFlipFlop8BitUpdate(comp.pc, simClock, comp.marStates);
         comp.mar = (int[]) marUpdate[0];
@@ -41,6 +43,7 @@ public class CpuSimulator {
         comp.pcStates = (List<Map<String, Integer>>) pcUpdate[2];
     }
 
+    // Decode execute
     public void decodeExecute(int simClock, int cycleCount) {
         if (halted) return;
 

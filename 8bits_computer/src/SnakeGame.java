@@ -8,16 +8,19 @@ public class SnakeGame extends Frame implements KeyListener, Runnable {
     private CpuSimulator cpu;
     private DisplayPanel displayPanel;
 
-    // Clock
-    private int cycleCount = 0
+    // Clock parameters
+    private int cycleCount = 0;
     private int simClock = 0;
     private long cycleStartTicks = System.currentTimeMillis();
+
+    // Key events
     private boolean paused = false;
     private double currentCycleDuration = 200; // faster for game
     private boolean fetchPhase = true;
     private boolean running = true;
-    private int memoryPage = 0;
 
+    // Display
+    private int memoryPage = 0;
     private static final int maxPages = 512 / (8 * 8);
 
     private Canvas canvas;
@@ -63,10 +66,17 @@ public class SnakeGame extends Frame implements KeyListener, Runnable {
             }
         };
         add(canvas);
+        canvas.setFocusable(true);
+        canvas.requestFocusInWindow();
+        canvas.requestFocus();
 
-        setFocusable(true);
-        requestFocusInWindow();
-        addKeyListener(this);
+        // Allow key event
+        canvas.addKeyListener(this);
+
+        // Bugs
+        // setFocusable(true);
+        // requestFocusInWindow();
+        // addKeyListener(this);
 
         cpu = new CpuSimulator(program);
         displayPanel = new DisplayPanel(cpu);

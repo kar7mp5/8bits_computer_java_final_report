@@ -2,6 +2,7 @@ public class Memory {
     public int[] ram = new int[512];
 
     public Memory(String program) {
+        java.util.Arrays.fill(ram, 0); // reset memory to 0
         parseProgram(program);
         ram[15] = 1; // initial direction right
         ram[10] = 3; // initial snake head x
@@ -25,7 +26,13 @@ public class Memory {
             if (parts.length > 1) {
                 operand = Integer.parseInt(parts[1]);
             }
-            ram[addr] = (opcode << 4) | ((operand >> 4) & 0x0F);
+
+            // TODO: Here is bug.....adsfjkadslfjadskl;j
+            // Command input is opposite now,,,,,,,
+            // Need to change this code
+            // ram[addr] = (opcode << 4) | ((operand >> 4) & 0x0F);
+            // ram[addr + 1] = operand & 0xFF;
+            ram[addr]     = ((operand & 0xF0) | (opcode & 0x0F));
             ram[addr + 1] = operand & 0xFF;
             addr += 2;
             if (addr >= 512) break;
