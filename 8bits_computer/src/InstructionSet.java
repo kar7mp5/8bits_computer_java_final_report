@@ -24,7 +24,7 @@ public class InstructionSet {
     }
 
     public static String opcodeToName(int[] opcode) {
-        String key = "" + opcode[0] + opcode[1] + opcode[2] + opcode[3];
+        String key = "" + opcode[3] + opcode[2] + opcode[1] + opcode[0];
         return opMap.getOrDefault(key, "UNKNOWN");
     }
 

@@ -47,11 +47,23 @@ public class CpuSimulator {
     public void decodeExecute(int simClock, int cycleCount) {
         if (halted) return;
 
-        int[] opcode = Arrays.copyOfRange(comp.ir, 4, 8);
-        int operand = ((fullInstr >> 4) & 0x0F) << 4 | (fullInstr & 0x0F);
+        int[] opcode = Arrays.copyOfRange(comp.ir, 0, 4);
+        // TODO: Bug...
+//        int operand = (fullInstr << 4) | ((fullInstr >> 4) & 0x0F); // ((fullInstr >> 4) & 0x0F) << 4 | (fullInstr & 0x0F);
+         int operand = fullInstr & 0xFF;
         String opName = InstructionSet.opcodeToName(opcode);
         System.out.printf("Cycle %d: PC=%d, IR=0x%02X, Opcode=%s, Operand=%d, A=%d, Out=%d, Zero=%d, Greater=%d, Less=%d%n",
-                cycleCount, BitUtils.bitsToInt(comp.pc), BitUtils.bitsToInt(comp.ir), opName, operand, BitUtils.bitsToInt(comp.aReg), BitUtils.bitsToInt(comp.outReg), comp.zero, comp.greater, comp.less);
+            cycleCount,
+            BitUtils.bitsToInt(comp.pc),
+            BitUtils.bitsToInt(comp.ir),
+            opName,
+            operand,
+            BitUtils.bitsToInt(comp.aReg),
+            BitUtils.bitsToInt(comp.outReg),
+            comp.zero,
+            comp.greater,
+            comp.less
+        );
 
         if (opName.equals("NOP")) {
             // pass

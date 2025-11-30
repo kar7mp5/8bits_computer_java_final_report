@@ -27,12 +27,14 @@ public class Memory {
                 operand = Integer.parseInt(parts[1]);
             }
 
-            // TODO: Here is bug.....adsfjkadslfjadskl;j
+            // NOTE: Here is bug.....
             // Command input is opposite now,,,,,,,
             // Need to change this code
-            // ram[addr] = (opcode << 4) | ((operand >> 4) & 0x0F);
+//             ram[addr] = (opcode << 4) | ((operand >> 4) & 0x0F);
             // ram[addr + 1] = operand & 0xFF;
-            ram[addr]     = ((operand & 0xF0) | (opcode & 0x0F));
+             ram[addr] = ((operand & 0xF0) | (opcode & 0x0F));
+            // NOTE: This part is not bug, maybe Instruction decoding problem...
+            System.out.println(ram[addr]);
             ram[addr + 1] = operand & 0xFF;
             addr += 2;
             if (addr >= 512) break;
